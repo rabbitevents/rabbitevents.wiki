@@ -1,7 +1,5 @@
 # Events publishing for Laravel by using RabbitMQ
 
-[![Build Status](https://travis-ci.org/nuwber/rabbitevents.svg?branch=master)](https://travis-ci.org/nuwber/rabbitevents)
-
 # Table of contents
 1. [Introduction](#introduction)
 2. [Installation](#installation)
