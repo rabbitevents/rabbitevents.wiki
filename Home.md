@@ -1,10 +1,12 @@
 # Events publishing for Laravel by using RabbitMQ
 
+[![Build Status](https://travis-ci.org/nuwber/rabbitevents.svg?branch=master)](https://travis-ci.org/nuwber/rabbitevents)
+
 Nuwber's events provides a simple observer implementation, allowing you to listen for various events that occur in your current and another applications. For example if you need to react to some event published from another API. 
 
 Do not confuse this package with Laravel's broadcast. This package was made to communicate a backend to backend.
  
-Generally, this is compilation of Laravel's [events](https://laravel.com/docs/events) and [queues](https://laravel.com/docs/queues) with some improvements like [middleware](#middleware).
+It's actually a compilation of Laravel's [events](https://laravel.com/docs/events) and [queues](https://laravel.com/docs/queues) with some improvements, such as [middleware](#middleware).
 
 Listener classes are typically stored in the `app/Listeners` folder. You may use Laravel's artisan command to generate them as it described in the [official documentation](https://laravel.com/docs/events).
 
@@ -30,7 +32,7 @@ All RabbitMQ calls are done by using [Laravel queue package](https://github.com/
     - [rabbitevents:make:observer](#command-make-observer) - make an Eloquent model events observer
 1. [Logging](#logging)
 1. [Testing](#testing)
-1. [Handling Examples](#examples)
+1. [Examples](/examples)
 
 # Installation <a name="installation"></a>
 You may use Composer to install RabbitEvents into your Laravel project:
@@ -119,7 +121,7 @@ This means that there will be 2 attempts (first attempt and 1 retry) to handle  
 `--tries=0` means that Rabbitevents will attempt to handle an event forever.
 If for some reason event handling shouldn't be retried, throw `\Nuwber\Events\Exception\FailedException` from a Listener. It will mark an event Job as `failed` without new attempts to handle.
 
-More examples [here](#examples)
+More examples [here](/examples)
 
 # Listeners <a name="listeners"></a>
 ## Register a Listener <a name="register-regular-listener"></a>
@@ -473,81 +475,3 @@ AnotherListener::assertNotPublished();
 
 If assertion not passes `Mockery\Exception\InvalidCountException` will bw thrown. 
 Don't forget to call `\Mockery::close()` in `tearDown` or similar methods of your tests.
-
-# Handling Examples <a name="examples"></a>
-## Single event
-**app/Listeners/UserAuthenticated.php**
-```php
-<?php
-
-namespace App\Listeners;
-
-class UserAuthenticated
-{
-    public function handle($payload)
-    {
-        var_dump($payload);
-    }
-}
-```
-
-**app/Providers/RabbitEventsServiceProvider.php**
-```php
-<?php
-
-namespace App\Providers;
-
-use App\Listeners\UserAuthenticated;
-
-class RabbitEventsServiceProvider extends \Nuwber\Events\RabbitEventsServiceProvider
-{
-    protected $listen = [
-        'user.authenticated' => [
-            UserAuthenticated::class
-        ],
-    ];
-}
-```
-
-```bash
-php artisan rabbitevents:listen user.authenticated
-```
-
-## Wildcard event
-**app/Listeners/UserAuthenticated.php**
-```php
-<?php
-
-namespace App\Listeners;
-
-class UserAuthenticated
-{
-    public function handle($route, $payload)
-    {
-        var_dump($route);
-        var_dump($payload);
-    }
-}
-```
-
-**app/Providers/RabbitEventsServiceProvider.php**
-```php
-<?php
-
-namespace App\Providers;
-
-use App\Listeners\UserAuthenticated;
-
-class RabbitEventsServiceProvider extends \Nuwber\Events\RabbitEventsServiceProvider
-{
-    protected $listen = [
-        'user.*' => [
-            UserAuthenticated::class
-        ],
-    ];
-}
-```
-
-```bash
-php artisan rabbitevents:listen user.*
-```
