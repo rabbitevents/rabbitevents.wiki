@@ -30,7 +30,7 @@ All RabbitMQ calls are done by using [Laravel queue package](https://github.com/
     - [rabbitevents:make:observer](#command-make-observer) - make an Eloquent model events observer
 1. [Logging](#logging)
 1. [Testing](#testing)
-1. [Examples](/examples)
+1. [Examples](https://github.com/nuwber/rabbitevents/tree/master/examples)
 
 # Installation <a name="installation"></a>
 You may use Composer to install RabbitEvents into your Laravel project:
@@ -119,7 +119,7 @@ This means that there will be 2 attempts (first attempt and 1 retry) to handle  
 `--tries=0` means that Rabbitevents will attempt to handle an event forever.
 If for some reason event handling shouldn't be retried, throw `\Nuwber\Events\Exception\FailedException` from a Listener. It will mark an event Job as `failed` without new attempts to handle.
 
-More examples [here](/examples)
+More examples [here](https://github.com/nuwber/rabbitevents/tree/master/examples)
 
 # Listeners <a name="listeners"></a>
 ## Register a Listener <a name="register-regular-listener"></a>
