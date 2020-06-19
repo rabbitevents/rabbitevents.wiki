@@ -1,7 +1,5 @@
 # Events publishing for Laravel by using RabbitMQ
 
-[![Build Status](https://travis-ci.org/nuwber/rabbitevents.svg?branch=master)](https://travis-ci.org/nuwber/rabbitevents)
-
 Nuwber's events provides a simple observer implementation, allowing you to listen for various events that occur in your current and another applications. For example if you need to react to some event published from another API. 
 
 Do not confuse this package with Laravel's broadcast. This package was made to communicate a backend to backend.
